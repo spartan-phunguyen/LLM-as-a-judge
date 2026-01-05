@@ -1,0 +1,166 @@
+{
+  "description": "Test cases for LLM-as-a-judge brand validation system",
+  "categories": {
+    "valid_leads": {
+      "description": "Valid leads that are not being shown/generated, but are good leads",
+      "cases": [
+        {
+          "brand": "Power Crunch",
+          "claimed_url": "https://powercrunch.com",
+          "category": "food",
+          "expected": "valid",
+          "notes": "Valid and good lead"
+        },
+        {
+          "brand": "ALOHA",
+          "claimed_url": "https://aloha.com",
+          "category": "food",
+          "expected": "valid",
+          "notes": "Valid and good lead"
+        },
+        {
+          "brand": "Kate's Real Food",
+          "claimed_url": "https://katesrealfood.com",
+          "category": "food",
+          "expected": "valid",
+          "notes": "Valid and good lead"
+        },
+        {
+          "brand": "ONE Brands",
+          "claimed_url": "https://one1brands.com",
+          "category": "food",
+          "expected": "valid",
+          "notes": "Valid Lead. Incorrectly noted as 'fashion & apparel'"
+        },
+        {
+          "brand": "Epic Provisions",
+          "claimed_url": "https://epicprovisions.com",
+          "category": "food",
+          "expected": "valid",
+          "notes": "Valid Lead. Incorrectly noted as 'mechanical or industrial engineering'"
+        },
+        {
+          "brand": "Protein Puck",
+          "claimed_url": "https://proteinpuck.com",
+          "category": "food",
+          "expected": "valid",
+          "notes": "Valid Lead"
+        }
+      ]
+    },
+    "false_positives_website_issues": {
+      "description": "False positive invalid leads with website issues that should be resolved",
+      "cases": [
+        {
+          "brand": "Quest Bar",
+          "claimed_url": "https://questnutrition.com",
+          "category": "food",
+          "expected": "valid_after_correction",
+          "issue": "USDA database says it is not relevant to food or food manufacturing (openAI check is wrong)",
+          "notes": "Should be validated as food/nutrition brand"
+        },
+        {
+          "brand": "Balance Bar",
+          "claimed_url": "https://www.balancebare.com",
+          "category": "food",
+          "expected": "recovered",
+          "issue": "USDA data domain is wrong = https://www.balancebare.com instead of actual domain balance.com",
+          "correct_url": "https://balance.com",
+          "notes": "Should recover correct domain balance.com"
+        },
+        {
+          "brand": "Mezcla",
+          "claimed_url": "https://mezcla.com",
+          "category": "food",
+          "expected": "recovered",
+          "issue": "USDA database has domain wrong (mezcla.com instead of eatmezcla.com)",
+          "correct_url": "https://eatmezcla.com",
+          "notes": "Should recover correct domain eatmezcla.com"
+        },
+        {
+          "brand": "No Cow",
+          "claimed_url": "https://dsnaturals.com",
+          "category": "food",
+          "expected": "recovered",
+          "issue": "Marked invalid. This is under 'D's Naturals' as a parent company. D's Naturals website returned a 404 error in USDA. But nocow.com returned a solid lead.",
+          "correct_url": "https://nocow.com",
+          "notes": "Parent company site failed, but brand site nocow.com works"
+        },
+        {
+          "brand": "Built Brands",
+          "claimed_url": "https://built.com",
+          "category": "food",
+          "expected": "valid",
+          "issue": "Marked invalid and says 'website is parked or for sale', but when I try built.com it leads me to the right website",
+          "notes": "Domain works correctly, false parked domain detection"
+        },
+        {
+          "brand": "IQBar",
+          "claimed_url": "https://iqbar.com",
+          "category": "food",
+          "expected": "valid",
+          "issue": "Marked invalid and says 'Website redirects to eatiqbar.com'. but that's actually a good redirect.",
+          "correct_url": "https://eatiqbar.com",
+          "notes": "Legitimate redirect should be accepted"
+        },
+        {
+          "brand": "YES Bar",
+          "claimed_url": "https://theyesbar.com",
+          "category": "food",
+          "expected": "valid",
+          "issue": "Marked invalid and says 'website is parked or for sale', but theyesbar.com actually works",
+          "notes": "False parked domain detection"
+        },
+        {
+          "brand": "Thunderbird Bar",
+          "claimed_url": "https://thunderbird.com",
+          "category": "food",
+          "expected": "valid",
+          "issue": "Marked invalid and says 'Website redirects to thunderbirdbar.com', but this is a correct redirect",
+          "correct_url": "https://thunderbirdbar.com",
+          "notes": "Legitimate redirect should be accepted"
+        },
+        {
+          "brand": "Jimmy! Bar",
+          "claimed_url": "https://jimmychoo.com",
+          "category": "food",
+          "expected": "recovered",
+          "issue": "Enriched with all of the wrong information for Jimmy Choo (luxury brand). Correct domain is jimmybars.com",
+          "correct_url": "https://jimmybars.com",
+          "notes": "Brand collision case - Jimmy Bar vs Jimmy Choo"
+        }
+      ]
+    },
+    "missing_from_database": {
+      "description": "Leads totally missing from USDA database - test discovery capability",
+      "cases": [
+        {
+          "brand": "PowerBar",
+          "claimed_url": null,
+          "category": "food",
+          "expected": "discovered",
+          "issue": "Totally missing from USDA somehow?",
+          "notes": "Well-known brand, should be discoverable via search"
+        },
+        {
+          "brand": "Bulletproof 360",
+          "claimed_url": null,
+          "category": "food",
+          "expected": "discovered",
+          "issue": "Doesn't exist in USDA database",
+          "notes": "Should discover bulletproof.com"
+        },
+        {
+          "brand": "Barebells",
+          "claimed_url": null,
+          "category": "food",
+          "expected": "discovered",
+          "issue": "Doesn't exist in USDA database",
+          "notes": "Should discover barebells.com"
+        }
+      ]
+    }
+  }
+}
+
+
